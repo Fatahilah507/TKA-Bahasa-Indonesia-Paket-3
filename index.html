@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY OUT TKA SD - Bahasa Indonesia Paket 3</title>
+  <style>
+    :root {
+      --anbk-blue: #2d68a8;
+      --anbk-blue-dark: #1e4e84;
+      --bg-gray: #eef1f5;
+      --border-gray: #dce3ec;
+      --text-main: #222933;
+      --btn-prev: #dc3545;
+      --btn-ragu: #f5b400;
+      --btn-next: #1967d2;
+      --btn-finish: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-gray);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, #2b6cb0 0%, #24558d 100%);
+      color: #ffffff;
+      padding: 16px 32px 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin: 2px 0 0;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      margin: -38px auto 28px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .exam-card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      padding: 22px 26px 26px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .login-box {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+
+    .login-box h2 {
+      margin: 0 0 6px;
+      color: var(--anbk-blue-dark);
+      font-size: 1.35rem;
+    }
+
+    .login-box p {
+      margin: 0 0 20px;
+      color: #64748b;
+      font-size: 0.92rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--anbk-blue);
+      box-shadow: 0 0 0 3px rgba(45, 104, 168, 0.15);
+    }
+
+    .soal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .soal-nomor-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .font-sizer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .font-btn.active {
+      border-color: var(--anbk-blue);
+      background: #eff6ff;
+      color: var(--anbk-blue);
+    }
+
+    .status-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-info {
+      background: #1967d2;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-timer {
+      border: 1.5px solid #93c5fd;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+    }
+
+    .pill-timer strong {
+      color: #1d4ed8;
+    }
+
+    .pill-daftar {
+      background: #1967d2;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mapel-label {
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .soal-body-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-top: 16px;
+      min-height: 330px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
+    }
+
+    .soal-body-box.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-kiri {
+      padding: 22px 24px;
+      border-right: 2px dotted #cbd5e1;
+      line-height: 1.75;
+      overflow-y: auto;
+      max-height: 560px;
+    }
+
+    .panel-kanan {
+      padding: 22px 24px;
+      line-height: 1.65;
+      overflow-y: auto;
+      max-height: 560px;
+    }
+
+    .stimulus-judul {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .stimulus-p {
+      margin: 0 0 11px;
+      text-align: justify;
+    }
+
+    .ilustrasi-wrap {
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .ilustrasi-wrap svg {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .opsi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid #dbe3ed;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opsi-item:hover {
+      background: #f8fafc;
+      border-color: #93c5fd;
+    }
+
+    .opsi-item input {
+      margin-top: 4px;
+      transform: scale(1.15);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hint-mcma {
+      font-size: 0.85em;
+      color: #1d4ed8;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .tka-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tka-table th {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 600;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 0.9em;
+    }
+
+    .tka-table td {
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+    }
+
+    .tka-table td.radio-cell {
+      text-align: center;
+      width: 96px;
+      background: #f8fafc;
+    }
+
+    .tka-table input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-prev { background: var(--btn-prev); }
+    .btn-ragu { background: var(--btn-ragu); color: #ffffff; }
+    .btn-next { background: var(--btn-next); }
+    .btn-finish { background: var(--btn-finish); }
+
+    .btn-ragu input {
+      width: 16px;
+      height: 16px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .nomor-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .num-tile {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 10px 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .num-tile.answered {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .num-tile.ragu {
+      background: #f5b400;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .num-tile.current {
+      outline: 3px solid #1967d2;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: #475569;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .result-panel {
+      text-align: center;
+      padding: 18px 12px;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid var(--anbk-blue);
+      margin: 14px 0;
+    }
+
+    .score-circle span {
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .score-circle strong {
+      font-size: 2.3rem;
+      color: var(--anbk-blue-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .top-banner { padding: 14px 16px 52px; }
+      .soal-body-box { grid-template-columns: 1fr; }
+      .panel-kiri { border-right: none; border-bottom: 2px dotted #cbd5e1; max-height: none; }
+      .panel-kanan { max-height: none; }
+      .status-controls { align-items: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <div class="brand-wrap">
+      <div class="brand-badge">TKA</div>
+      <div>
+        <h1 class="brand-title">TRY OUT TKA SD</h1>
+        <p class="brand-sub">APLIKASI SIMULASI TES KEMAMPUAN AKADEMIK</p>
+      </div>
+    </div>
+    <div class="user-pill" id="headerPeserta">
+      <span>Peserta Belum Login</span>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section id="loginCard" class="exam-card">
+      <div class="login-box">
+        <h2>Data Peserta Try Out</h2>
+        <p>Silakan lengkapi identitas Anda sebelum memulai pengerjaan soal Bahasa Indonesia Paket 1 (30 Soal).</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="mataPelajaran">Mata Pelajaran</label>
+            <select id="mataPelajaran">
+              <option value="Bahasa Indonesia Paket 3" selected>Bahasa Indonesia Paket 3 - SD/MI Kelas VI</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="namaSiswa">Nama Lengkap Siswa</label>
+            <input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap..." />
+          </div>
+          <div class="form-group">
+            <label for="kelas">Kelas</label>
+            <input type="text" id="kelas" value="6" placeholder="Contoh: 6" />
+          </div>
+          <div class="form-group">
+            <label for="noAbsen">No. Absen</label>
+            <input type="number" id="noAbsen" min="1" placeholder="Contoh: 12" />
+          </div>
+        </div>
+
+        <div style="margin-top: 22px; text-align: right;">
+          <button id="btnMulai" class="nav-btn btn-next" style="border-radius: 8px;">
+            Mulai Mengerjakan &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examCard" class="exam-card hidden">
+      <div class="soal-header">
+        <div>
+          <h2 class="soal-nomor-title" id="labelNomorSoal">Soal nomor 1</h2>
+          <div class="font-sizer">
+            <span>Ukuran font soal:</span>
+            <button type="button" class="font-btn" data-size="14px" style="font-size: 12px;">A</button>
+            <button type="button" class="font-btn active" data-size="16px" style="font-size: 15px;">A</button>
+            <button type="button" class="font-btn" data-size="19px" style="font-size: 19px;">A</button>
+          </div>
+        </div>
+
+        <div class="status-controls">
+          <div class="pill-row">
+            <button type="button" class="pill-info" id="btnInfoSoal">INFORMASI SOAL</button>
+            <div class="pill-timer">Sisa Waktu : <strong id="timerText">01:30:00</strong></div>
+            <button type="button" class="pill-daftar" id="btnDaftarSoal">Daftar Soal &#9638;</button>
+          </div>
+          <div class="mapel-label" id="labelMapelAktif">Bahasa Indonesia Paket 1 - SD/MI Kelas VI</div>
+        </div>
+      </div>
+
+      <div id="soalBodyBox" class="soal-body-box" style="font-size: 16px;">
+        <div id="panelKiri" class="panel-kiri"></div>
+        <div id="panelKanan" class="panel-kanan"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" id="btnPrev" class="nav-btn btn-prev">
+          &#9664; Soal sebelumnya
+        </button>
+
+        <label class="nav-btn btn-ragu" style="user-select: none;">
+          <input type="checkbox" id="chkRagu" />
+          <span>Ragu-ragu</span>
+        </label>
+
+        <button type="button" id="btnNext" class="nav-btn btn-next">
+          Soal berikutnya &#9654;
+        </button>
+      </div>
+    </section>
+
+    <section id="resultCard" class="exam-card hidden">
+      <div class="result-panel">
+        <h2 style="margin: 0; color: var(--anbk-blue-dark);">Try Out Selesai Dikerjakan</h2>
+        <p id="resultIdentitas" style="color: #64748b; margin: 6px 0 10px;"></p>
+
+        <div class="score-circle">
+          <span>NILAI AKHIR</span>
+          <strong id="skorAkhirText">0</strong>
+        </div>
+
+        <p id="ringkasanSkorText" style="font-weight: 600; font-size: 1.05rem; margin: 6px 0;">
+          Total Skor Benar: 0 dari 30 soal
+        </p>
+        <p id="syncStatus" style="font-size: 0.9rem; color: #475569; margin-top: 12px;">
+          Mengirim data ke database spreadsheet...
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalDaftar" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Daftar Soal (1 - 30)</h3>
+        <button type="button" class="close-btn" id="closeDaftar">&times;</button>
+      </div>
+      <div class="nomor-grid" id="gridNomorSoal"></div>
+      <div class="legend-row">
+        <span><i class="dot" style="background:#16a34a;"></i>Sudah dijawab</span>
+        <span><i class="dot" style="background:#f5b400;"></i>Ragu-ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1;"></i>Belum dijawab</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalInfo" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Informasi Pengerjaan</h3>
+        <button type="button" class="close-btn" id="closeInfo">&times;</button>
+      </div>
+      <p style="font-size: 0.92rem; line-height: 1.6; color: #334155; margin: 0;">
+        &bull; Jumlah soal sebanyak <strong>30 butir</strong> (Pilihan Ganda, PG Kompleks MCMA, dan PG Kompleks Kategori/Benar-Salah).<br />
+        &bull; Pada soal dengan tanda <em>"Jawaban benar lebih dari satu"</em>, centang semua pilihan yang tepat.<br />
+        &bull; Gunakan tombol <strong>Soal sebelumnya</strong>, <strong>Soal berikutnya</strong>, atau <strong>Daftar Soal</strong> untuk berpindah nomor.<br />
+        &bull; Klik tombol <strong>Selesai &amp; Kirim</strong> pada soal nomor 30 untuk mengakhiri ujian.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+    const DURASI_DETIK = 90 * 60;
+
+    function svgBaganBindo(judul, tanaman, kegiatan, pekerjaan) {
+      return `
+        <div style="border:1px solid #0f172a; border-radius:4px; padding:8px; background:#fff; margin-top:4px;">
+          <div style="border:1.5px solid #0f172a; padding:4px 8px; font-weight:700; font-size:0.84em; text-align:center; width:72%; margin:0 auto 8px;">${judul}</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; font-size:0.8em; text-align:center;">
+            <div style="border:1px solid #0f172a;">
+              <div style="background:#f1f5f9; font-weight:700; padding:3px; border-bottom:1px solid #0f172a;">Tanaman</div>
+              <div style="padding:5px 3px;">${tanaman}</div>
+            </div>
+            <div style="border:1px solid #0f172a;">
+              <div style="background:#f1f5f9; font-weight:700; padding:3px; border-bottom:1px solid #0f172a;">Kegiatan</div>
+              <div style="padding:5px 3px;">${kegiatan}</div>
+            </div>
+            <div style="border:1px solid #0f172a;">
+              <div style="background:#f1f5f9; font-weight:700; padding:3px; border-bottom:1px solid #0f172a;">Pekerjaan warga</div>
+              <div style="padding:5px 3px;">${pekerjaan}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const TEKS_KEBUN_SUMBER_ASRI = `
+      <div class="stimulus-judul">Pesona Kebun-Kebun Buah di Indonesia</div>
+      <p class="stimulus-p">Kebun Buah Sumber Asri berada di lereng bukit, tidak jauh dari Desa Karangsari. Kebun seluas empat hektare ini ditanami pohon jeruk, jambu kristal, dan kelengkeng. Udaranya sejuk karena pepohonan tumbuh rapat di sepanjang jalan setapak.</p>
+      <p class="stimulus-p">Dahulu, lahan tersebut hanya berupa tanah kering yang ditumbuhi semak belukar. Sedikit demi sedikit, warga membersihkannya, membuat saluran air, lalu menanam bibit pohon buah. Mereka harus menunggu beberapa tahun sampai pohon-pohon itu berbuah untuk pertama kalinya.</p>
+      <p class="stimulus-p">Pengunjung dapat memetik buah sendiri, belajar mencangkok, dan beristirahat di saung bambu. Banyak orang tidak menyangka ada tempat seindah ini di balik perkampungan. Karena itu, warga menyebutnya sebagai "harta karun di kaki bukit".</p>
+      <p class="stimulus-p">Setiap pengunjung yang datang akan disambut oleh pemandu. Sebelum berkeliling, pemandu menjelaskan tata tertib kebun. Pengunjung hanya boleh memetik buah yang sudah matang, tidak boleh mematahkan ranting, dan wajib membuang sampah pada tempatnya. Aturan itu dibuat agar pohon tetap sehat dan kebun tetap bersih.</p>
+      <p class="stimulus-p">Waktu yang paling ramai adalah saat libur sekolah. Anak-anak senang mengamati lebah yang hinggap di bunga kelengkeng. Dari pemandu, mereka belajar bahwa lebah membantu penyerbukan sehingga bunga dapat berubah menjadi buah.</p>
+      <p class="stimulus-p">Kebun ini juga menjadi sumber penghasilan warga. Ada yang menjadi pemandu, ada yang menjual bibit, dan ada pula yang mengolah buah menjadi sirop. Bagi desa, kebun tersebut bagaikan "dapur yang selalu mengepul".</p>
+      <p class="stimulus-p">Meskipun begitu, pengelola tidak ingin hanya mengejar keuntungan. Mereka memupuk tanaman dengan kompos dari daun kering dan menampung air hujan untuk menyiram pohon pada musim kemarau. Dengan cara itu, warga berharap kebun tersebut tetap dapat dinikmati oleh anak cucu mereka.</p>
+    `;
+
+    const TEKS_PERPUSTAKAAN = `
+      <div class="stimulus-judul">Wajah Baru Perpustakaan Desa Mekarjaya</div>
+      <p class="stimulus-p">Dahulu, Perpustakaan Desa Mekarjaya hanya berupa satu ruangan sempit di belakang balai desa. Bukunya sedikit dan berdebu. Pengunjung harus mencatat pinjaman di buku tulis. Perpustakaan itu hanya buka dua hari dalam seminggu sehingga jarang didatangi.</p>
+      <p class="stimulus-p">Keadaan itu membuat Bu Ratna, petugas perpustakaan, merasa prihatin. Atap ruangan bocor setiap kali hujan turun. Sebagian buku menjadi lembap dan halamannya menguning. Anak-anak lebih memilih bermain di lapangan daripada singgah untuk membaca. Bu Ratna kemudian menyampaikan masalah tersebut dalam rapat warga.</p>
+      <p class="stimulus-p">Tahun lalu, warga bergotong royong memperbaikinya. Karang taruna mengecat dinding, ibu-ibu menjahit alas duduk, dan beberapa keluarga menyumbangkan buku. Pemerintah desa menambahkan dua komputer. Pekerjaan itu tidak selesai dalam sehari. Selama empat hari Minggu berturut-turut, warga bergantian datang. Bapak-bapak memperbaiki atap yang bocor dan membuat rak dari kayu bekas. Para remaja memilah buku menurut jenisnya, lalu menempelkan label warna agar mudah dicari.</p>
+      <p class="stimulus-p">Kini, perpustakaan buka setiap hari kecuali Minggu. Peminjaman dicatat dengan komputer. Ada pojok dongeng yang ramai setiap Sabtu sore. Anak-anak senang datang, bahkan para petani mampir untuk membaca buku tentang pertanian.</p>
+      <p class="stimulus-p">Bu Ratna juga mengajak pengunjung ikut menjaga perpustakaan. Buku yang selesai dibaca harus dikembalikan ke rak sesuai warna labelnya. Makanan dan minuman tidak boleh dibawa ke dalam ruangan. Menurut Bu Ratna, perpustakaan yang nyaman hanya dapat bertahan jika semua orang merasa ikut memilikinya.</p>
+    `;
+
+    const TEKS_KOTAK_BEKAL = `
+      <div class="stimulus-judul">Kotak Bekal Ajaib</div>
+      <p class="stimulus-p">Lala, Bima, dan Sinta sedang duduk di teras kelas saat istirahat.</p>
+      <p class="stimulus-p">Lala: (membuka kotak bekal) "Hari ini Ibu membuatkan nasi, telur, dan tumis bayam."</p>
+      <p class="stimulus-p">Sinta: "Wah, lengkap sekali! Ada nasi untuk tenaga, telur sebagai lauk, dan sayur hijau."</p>
+      <p class="stimulus-p">Lala: "Kata Ibu, tubuh kita perlu makanan yang beragam supaya tidak mudah lelah saat belajar."</p>
+      <p class="stimulus-p">Bima: "Bayam? Ih, aku tidak suka sayur. Mending jajan keripik pedas."</p>
+      <p class="stimulus-p">Sinta: "Aku dulu juga begitu, Bim. Setelah sering sakit perut, aku mulai membawa bekal dari rumah."</p>
+      <p class="stimulus-p">Bima: "Memangnya jajanan di luar membuat sakit perut?"</p>
+      <p class="stimulus-p">Sinta: "Tidak semua. Tapi dulu aku sering membeli jajanan yang dibiarkan terbuka dan dihinggapi lalat."</p>
+      <p class="stimulus-p">Lala: "Makanan dari rumah lebih terjamin bersihnya. Uang sakuku juga bisa ditabung."</p>
+      <p class="stimulus-p">Bima: "Ah, bawa bekal itu merepotkan."</p>
+      <p class="stimulus-p">Sinta: "Tidak, kok. Aku bangun lebih pagi dan membantu Ibu menyiapkannya."</p>
+      <p class="stimulus-p">Bima: "Kamu bisa memasak?"</p>
+      <p class="stimulus-p">Sinta: "Belum pandai. Aku baru bisa mencuci sayur, memotong tempe, dan menata bekal. Lama-lama jadi terbiasa."</p>
+      <p class="stimulus-p">Lala: "Kotak bekal juga bisa dicuci dan dipakai lagi. Sampah plastik kita jadi berkurang."</p>
+      <p class="stimulus-p">Lala: "Coba cicipi tumis bayamku. Jangan buru-buru angkat tangan sebelum mencoba."</p>
+      <p class="stimulus-p">Bima: (mencicipi) "Eh, ternyata enak!"</p>
+      <p class="stimulus-p">Sinta: "Nah, besok bawa bekal, ya. Kita makan bersama."</p>
+      <p class="stimulus-p">Bima: "Tapi aku belum tahu harus membawa apa."</p>
+      <p class="stimulus-p">Lala: "Mulai saja dari lauk yang kamu suka, lalu tambahkan sedikit sayur dan buah."</p>
+      <p class="stimulus-p">Bima: "Baiklah. Aku mau belajar menyiapkannya sendiri."</p>
+    `;
+
+    const TEKS_GERHANA = `
+      <div class="stimulus-judul">Buku Harianku</div>
+      <p class="stimulus-p">Nanti malam akan terjadi gerhana bulan total. Kakek berjanji menemaniku melihatnya di halaman belakang. Kata Kakek, gerhana bulan terjadi ketika Bumi berada di antara Matahari dan Bulan. Bayangan Bumi menutupi Bulan.</p>
+      <p class="stimulus-p">Kakek lalu mengambil senter, bola besar, dan bola kecil. Senter itu dianggap sebagai Matahari, bola besar sebagai Bumi, dan bola kecil sebagai Bulan. Ketika bola besar diletakkan di tengah, bola kecil menjadi gelap karena terhalang. Oh, sekarang aku mengerti!</p>
+      <p class="stimulus-p">Saat tertutup seluruhnya, Bulan bisa tampak kemerahan. Aku sempat takut mataku sakit jika memandangnya. Untunglah, Kakek menjelaskan bahwa gerhana bulan aman dilihat langsung tanpa kacamata khusus.</p>
+      <p class="stimulus-p">Menurut Kakek, warna kemerahan muncul karena sebagian cahaya Matahari dibelokkan oleh udara yang menyelimuti Bumi, lalu sampai ke Bulan. Kakek juga bercerita bahwa dahulu sebagian orang memukul kentongan saat gerhana karena mengira Bulan ditelan raksasa. Sekarang kita tahu bahwa gerhana adalah peristiwa alam yang dapat dijelaskan.</p>
+      <p class="stimulus-p">Sore tadi aku sudah menyiapkan tikar, buku gambar, pensil warna, dan jaket. Aku juga tidur siang lebih lama agar tidak mengantuk. Ibu mengingatkanku untuk tetap mengerjakan tugas sekolah sebelum menunggu gerhana.</p>
+      <p class="stimulus-p">Aku berharap langit tidak mendung. Aku juga ingin menggambar bentuk Bulan setiap setengah jam. Rasanya tidak sabar! Menunggu bersama Kakek pasti seru, apalagi Nenek akan membuatkan wedang jahe.</p>
+    `;
+
+    const TEKS_PIPO = `
+      <div class="stimulus-judul">Pipo si Pensil Warna</div>
+      <p class="stimulus-p">Pipo si Pensil Warna Biru tinggal di dalam kotak bersama teman-temannya. Ia senang menggambar langit, laut, dan ikan paus.</p>
+      <p class="stimulus-p">Setiap kali anak pemilik kotak itu pergi tidur, para pensil warna keluar dan berkumpul di atas meja belajar. Pipo selalu paling bersemangat. Namun, lama-kelamaan ia merasa bosan karena semua gambarnya berwarna biru. "Aku ingin membuat sesuatu yang berbeda," gumamnya.</p>
+      <p class="stimulus-p">Suatu pagi, ia mengajak Kuni si Kuning bermain. Ketika goresan mereka bertemu, muncullah warna hijau. Mereka pun menggambar daun, katak, dan rumput.</p>
+      <p class="stimulus-p">Keesokan harinya, Pipo bermain dengan Mera si Merah. Dari goresan mereka lahir warna ungu. Mereka menggambar anggur, terong, dan bunga anggrek.</p>
+      <p class="stimulus-p">Gambar mereka semakin ramai. Teman-teman yang lain datang menonton dan memuji. Jingo si Jingga berkata bahwa setiap warna memang indah, tetapi akan lebih menarik jika saling melengkapi. Pipo mengangguk setuju. Ia tidak lagi merasa bosan.</p>
+      <p class="stimulus-p">Hanya Pak Penghapus yang menyendiri. Ia takut teman-teman marah jika gambar mereka terhapus. Pipo mendekatinya dan berkata, "Kami juga bisa salah, Pak. Tanpamu, kami sulit memperbaikinya." Pak Penghapus tersenyum lalu ikut bergabung.</p>
+      <p class="stimulus-p">Sejak malam itu, mereka bekerja bersama. Jika ada garis yang keliru, Pak Penghapus membersihkannya dengan hati-hati, lalu pensil warna menggambarnya kembali. Tidak ada lagi yang marah karena kesalahan. Mereka tahu bahwa gambar yang bagus sering lahir setelah diperbaiki berkali-kali.</p>
+    `;
+
+    const TEKS_SEDEKAH_BUMI = `
+      <div class="stimulus-judul">Sedekah Bumi di Desa Simbah</div>
+      <p class="stimulus-p">Galih dan Ratih berlibur di rumah Simbah. Pagi itu, warga desa mengadakan sedekah bumi sebagai ungkapan syukur setelah panen. Tahun lalu, Galih hanya menonton dari teras. Kali ini, ia ikut berjalan dalam arak-arakan menuju balai desa.</p>
+      <p class="stimulus-p">Sejak subuh, dapur Simbah sudah mengepul. Ibu-ibu tetangga datang membantu memasak nasi tumpeng, urap, dan ayam ingkung. Ratih belajar membungkus jajanan dengan daun pisang. Bungkusan pertamanya terbuka, tetapi Simbah dengan sabar mengajarinya sampai rapi. Galih membantu bapak-bapak memasang umbul-umbul di sepanjang jalan.</p>
+      <p class="stimulus-p">Warga membawa gunungan berisi sayur dan buah. Ratih membantu Simbah membawa tampah berisi jajanan pasar. Sesampainya di balai desa, mereka berdoa bersama, lalu makan bersama di atas daun pisang.</p>
+      <p class="stimulus-p">Sebelum makan, sesepuh desa menyampaikan pesan. Menurutnya, sedekah bumi bukan sekadar pesta. Tradisi itu mengingatkan warga untuk bersyukur, berbagi kepada sesama, dan menjaga tanah serta sumber air. Tidak boleh ada makanan yang dibuang. Sisa hidangan yang masih baik dibagikan kepada warga yang tidak bisa hadir.</p>
+      <p class="stimulus-p">Sore harinya, direncanakan pertunjukan wayang di lapangan. Namun, hujan deras turun sehingga pertunjukan ditunda. Galih sangat kecewa. Simbah lalu mengajak cucu-cucunya mendengarkan cerita wayang di ruang tengah. "Hujan juga rezeki bagi sawah," kata Simbah. Galih pun tersenyum dan menyimak dengan asyik.</p>
+      <p class="stimulus-p">Malam harinya, Galih menulis pengalamannya di buku catatan. Ia ingin menceritakannya kepada teman-teman di sekolah. Ratih menambahkan gambar gunungan di halaman itu. Mereka berharap tahun depan dapat kembali ke rumah Simbah.</p>
+    `;
+
+    const TEKS_SEKOLAH_HIJAU = `
+      <div class="stimulus-judul">Sekolah Hijau</div>
+      <div class="ilustrasi-wrap">
+        <svg viewBox="0 0 420 185" width="100%" style="max-width:390px;">
+          <rect x="6" y="6" width="408" height="173" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+          <rect x="6" y="138" width="408" height="41" fill="#bbf7d0"/>
+          <circle cx="372" cy="40" r="18" fill="#facc15"/>
+          <rect x="120" y="76" width="180" height="62" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+          <polygon points="105,76 210,22 315,76" fill="#f87171" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="210" y="96" font-size="11" font-weight="bold" text-anchor="middle">SD TUNAS BANGSA</text>
+          <rect x="136" y="104" width="22" height="22" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="166" y="104" width="22" height="22" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="199" y="106" width="22" height="32" fill="#92400e" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="232" y="104" width="22" height="22" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="262" y="104" width="22" height="22" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="44" y="124" width="12" height="28" fill="#78350f"/><circle cx="50" cy="108" r="24" fill="#4ade80" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="92" y="124" width="12" height="28" fill="#78350f"/><circle cx="98" cy="108" r="24" fill="#4ade80" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="316" y="124" width="12" height="28" fill="#78350f"/><circle cx="322" cy="108" r="24" fill="#4ade80" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="364" y="124" width="12" height="28" fill="#78350f"/><circle cx="370" cy="108" r="24" fill="#4ade80" stroke="#0f172a" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="stimulus-p">Sekolah hijau adalah sekolah yang membiasakan warganya merawat lingkungan. Kebiasaan ini tidak hanya dilakukan saat ada lomba, tetapi setiap hari.</p>
+      <p class="stimulus-p">Untuk mewujudkannya, sekolah tidak harus memiliki gedung yang mewah. Hal terpenting adalah kemauan seluruh warga sekolah. Kepala sekolah, guru, penjaga sekolah, petugas kantin, dan siswa memiliki peran masing-masing. Jadwal piket dibuat agar setiap orang mendapat giliran merawat lingkungan.</p>
+      <p class="stimulus-p">Halaman sekolah hijau ditanami pohon agar teduh. Sampah dipilah ke dalam tempat sampah organik dan anorganik. Sampah daun diolah menjadi kompos untuk memupuk tanaman.</p>
+      <p class="stimulus-p">Kantin sekolah hijau juga berusaha mengurangi sampah. Makanan disajikan dengan piring yang dapat dicuci atau dibungkus daun. Siswa dianjurkan membawa botol minum sendiri. Dengan begitu, sampah plastik yang menumpuk setiap hari dapat berkurang.</p>
+      <p class="stimulus-p">Warga sekolah juga menghemat air dan listrik. Keran ditutup rapat dan lampu dimatikan saat tidak digunakan. Sebagian siswa datang ke sekolah dengan berjalan kaki atau bersepeda.</p>
+      <p class="stimulus-p">Membiasakan hal tersebut memang tidak mudah. Pada awalnya, masih ada siswa yang salah memasukkan sampah atau lupa mematikan lampu. Guru tidak langsung memarahi mereka, tetapi mengingatkan dan memberi contoh. Siswa yang sudah paham diajak membantu adik kelasnya.</p>
+      <p class="stimulus-p">Dengan kebiasaan tersebut, sekolah menjadi nyaman untuk belajar. Siswa pun tumbuh menjadi anak yang peduli lingkungan.</p>
+    `;
+
+    const TEKS_TEDAK_SITEN = `
+      <div class="stimulus-judul">Tedak Siten Adik Arum</div>
+      <p class="stimulus-p">"Mbak, ambilkan jadah warna-warni itu, ya," pinta Ibu.</p>
+      <p class="stimulus-p">Dimas cemberut. Sejak pagi, semua orang hanya sibuk mengurus Arum, adiknya yang berusia tujuh bulan. Hari itu Arum menjalani tedak siten, tradisi Jawa saat anak untuk pertama kalinya diperkenalkan menapak tanah.</p>
+      <p class="stimulus-p">Halaman rumah sudah dihiasi janur. Di atas tikar, Ibu menata tujuh jadah dengan warna berbeda. Ada pula tangga kecil dari batang tebu, kurungan ayam yang dihias pita, dan baskom berisi air bunga. Menurut Nenek, semua perlengkapan itu melambangkan doa agar anak mampu melewati tahap-tahap kehidupan dengan baik.</p>
+      <p class="stimulus-p">Biasanya, Ibu menyambut Dimas sepulang sekolah dan menanyakan pelajarannya. Namun, sejak seminggu lalu Ibu sibuk menyiapkan acara. Ayah pun hanya sempat menepuk bahunya. Dimas duduk sendirian di sudut teras sambil memandangi para tamu yang memuji pipi Arum yang tembam.</p>
+      <p class="stimulus-p">"Aku tidak mau bantu. Semua cuma sayang Arum!" kata Dimas.</p>
+      <p class="stimulus-p">Nenek mendekat lalu mengelus kepalanya. "Dulu waktu kamu tedak siten, Ayah dan Ibu juga sibuk seharian. Kamu malah memilih buku dari dalam kurungan," cerita Nenek sambil menunjukkan foto lama.</p>
+      <p class="stimulus-p">Dimas memandangi foto itu lama sekali. "Maaf, Bu. Aku kira Ibu sudah tidak sayang aku," katanya lirih. Ibu memeluknya.</p>
+      <p class="stimulus-p">"Ibu yang harus minta maaf karena kurang memperhatikanmu minggu ini," ucap Ibu. "Sayang Ibu tidak berkurang hanya karena ada Arum. Ibu justru senang kalau kamu mau menjadi kakak yang menemaninya."</p>
+      <p class="stimulus-p">Dimas lalu membantu membawa jadah. Ketika Nenek menuntun Arum menapaki jadah dan menaiki tangga tebu, Dimas bertepuk tangan paling keras. Di akhir acara, Arum mengambil pensil dari dalam kurungan. "Wah, kita bisa belajar bersama!" seru Dimas.</p>
+    `;
+
+    const TEKS_CELENGAN_DITO = `
+      <div class="stimulus-judul">Celengan Dito</div>
+      <p class="stimulus-p">Dito ingin membeli sepatu bola baru. Akan tetapi, uang sakunya selalu habis untuk jajan. Sepatu lamanya sudah kekecilan dan warnanya pudar. Ayah Dito bekerja sebagai tukang kayu, sedangkan ibunya berjualan sayur. Mereka berkata belum bisa membelikan sepatu dalam waktu dekat. Setiap jam istirahat, Dito tetap membeli es, gorengan, dan mainan kecil di depan sekolah.</p>
+      <p class="stimulus-p">Sari: "Dit, ayo menabung bersama. Setiap hari sisihkan dua ribu rupiah."</p>
+      <p class="stimulus-p">Dito: "Dua ribu? Kapan terkumpulnya? Lebih baik kubelikan es saja."</p>
+      <p class="stimulus-p">Sari: "Coba hitung, Dit. Dua ribu rupiah selama tiga puluh hari menjadi enam puluh ribu rupiah."</p>
+      <p class="stimulus-p">Beni: "Aku mau ikut. Aku ingin membeli buku cerita dengan uangku sendiri."</p>
+      <p class="stimulus-p">Dito: "Kalian saja. Aku tidak sabar menunggu selama itu."</p>
+      <p class="stimulus-p">Tiga bulan kemudian, sekolah mengumumkan pertandingan sepak bola. Sol sepatu lama Dito lepas. Ia membuka celengannya yang hanya berisi beberapa koin.</p>
+      <p class="stimulus-p">Dito terdiam. Ia membayangkan harus bertanding dengan sepatu yang rusak. Sementara itu, Sari menunjukkan tas baru yang dibelinya dari hasil menabung. Wajahnya tampak bangga.</p>
+      <p class="stimulus-p">Dito: "Sar, uangmu kok bisa banyak?"</p>
+      <p class="stimulus-p">Sari: "Aku menabung sedikit demi sedikit. Sedikit demi sedikit, lama-lama menjadi bukit."</p>
+      <p class="stimulus-p">Beni: "Tabunganku juga sudah cukup untuk membeli buku."</p>
+      <p class="stimulus-p">Dito: "Aku menyesal. Mulai hari ini aku mau menabung. Sari, ingatkan aku, ya."</p>
+      <p class="stimulus-p">Sejak itu, Dito membawa bekal minum dan memasukkan sisa uang sakunya ke celengan setiap pulang sekolah. Minggu pertama terasa berat. Dito hampir membongkar celengannya ketika melihat teman-temannya membeli mainan. Namun, ia menempelkan gambar sepatu bola di celengan sebagai pengingat. Sebulan kemudian, ia tersenyum melihat catatan tabungannya terus bertambah.</p>
+    `;
+
+    const TEKS_LADANG_PAK_KARTO = `
+      <div class="stimulus-judul">Ladang Pak Karto</div>
+      <p class="stimulus-p">Sejak subuh, Pak Karto sudah memanggul cangkul menuju ladang. Ia mencangkul tanah, menyemai benih jagung, dan menyiangi rumput liar. Hujan atau panas, Pak Karto tetap merawat tanamannya.</p>
+      <p class="stimulus-p">Pak Karto juga rajin mencatat tanggal tanam dan waktu memberi pupuk. Jika ada daun yang dimakan ulat, ia segera memeriksanya. Ketika kemarau, ia mengalirkan air dari parit kecil di tepi ladang. Kerja kerasnya membuat batang jagung tumbuh tinggi dan tongkolnya berisi penuh.</p>
+      <p class="stimulus-p">Tetangganya, Pak Joyo, juga memiliki ladang. Namun, ia lebih suka duduk di warung. "Besok saja," katanya setiap kali diingatkan. Rumput di ladangnya tumbuh setinggi lutut.</p>
+      <p class="stimulus-p">Sebenarnya, tanah Pak Joyo sama suburnya dengan tanah Pak Karto. Istrinya sudah berkali-kali mengingatkan bahwa musim hujan tidak akan menunggu. Namun, Pak Joyo selalu punya alasan. Kadang ia mengaku pegal, kadang cangkulnya tumpul, kadang udara dianggap terlalu panas.</p>
+      <p class="stimulus-p">Saat musim panen, Pak Joyo datang meminta jagung. Pak Karto memberinya sekarung kecil. Bulan berikutnya, Pak Joyo datang lagi. "Aku tidak bisa terus memberimu jagung," kata Pak Karto tegas. "Kalau mau, besok ikut aku ke ladang. Aku ajari caranya."</p>
+      <p class="stimulus-p">Pak Karto sebenarnya tidak tega mengucapkan kalimat itu. Ia tahu anak-anak Pak Joyo membutuhkan makan. Akan tetapi, ia juga tahu bahwa sekarung jagung akan habis dalam beberapa hari, sedangkan kemampuan bertani dapat menghidupi keluarga itu bertahun-tahun.</p>
+      <p class="stimulus-p">Pak Joyo tersinggung, tetapi malam itu ia sulit tidur memikirkan beras di rumahnya yang hampir habis. Esok paginya, ia menyusul Pak Karto. Pak Karto dengan sabar mengajarinya. Kini, ladang Pak Joyo menghijau dan ia berangkat paling pagi.</p>
+      <p class="stimulus-p">Saat panen berikutnya, Pak Joyo datang ke rumah Pak Karto. Kali ini ia tidak membawa karung kosong. Ia membawa sekeranjang jagung manis sebagai tanda terima kasih.</p>
+    `;
+
+    const TEKS_SUARA_DARI_DAPUR = `
+      <div class="stimulus-judul">Suara dari Dapur</div>
+      <p class="stimulus-p">Namaku Nara. Aku suka sekali memasak. Kakakku, Vino, jago berenang. Sepupuku, Keisha, pandai menari.</p>
+      <p class="stimulus-p">Di ruang tamu kami ada lemari kaca. Di dalamnya berjajar medali Kak Vino dan foto Keisha saat pentas. Tidak ada satu pun barang milikku di sana. Padahal, aku hafal bumbu sayur lodeh dan tahu kapan santan harus diaduk agar tidak pecah.</p>
+      <p class="stimulus-p">"Lihat Kakakmu, medalinya banyak. Coba kamu seperti dia," kata Ayah. Aku pun ikut latihan renang. Baru beberapa menit, hidungku kemasukan air.</p>
+      <p class="stimulus-p">Di acara keluarga, Ayah memuji tarian Keisha. "Anak perempuan itu bagusnya luwes seperti Keisha," katanya. Aku mencoba menari, tetapi kakiku tersandung karpet. Dadaku sesak menahan tangis.</p>
+      <p class="stimulus-p">Aku ingin sekali membuat Ayah bangga. Namun, semakin keras aku berusaha menjadi seperti orang lain, semakin aku merasa bukan diriku. Ibu melihatku murung. "Tidak semua bunga mekar dengan warna yang sama, Nara," bisik Ibu sambil menyodorkan celemek kesayanganku.</p>
+      <p class="stimulus-p">Malam itu aku kembali ke dapur. Aku berlatih membuat kue lumpur. Gagal sekali, kucoba lagi. Gagal dua kali, kucatat apa yang salah.</p>
+      <p class="stimulus-p">Kue pertamaku gosong di bagian bawah. Kue berikutnya terlalu lembek. Aku bertanya kepada Ibu, membaca buku resep, lalu mengatur api lebih kecil. Pada percobaan kelima, kueku matang sempurna. Ibu pun mendaftarkanku ke lomba memasak.</p>
+      <p class="stimulus-p">Saat lomba memasak tingkat kecamatan, aku meraih juara dua. Ayah mencicipi kueku dan terdiam. "Maafkan Ayah, Nara. Ternyata bakatmu ada di sini," katanya. Aku tersenyum lebar.</p>
+      <p class="stimulus-p">Sekarang, di lemari kaca itu ada piagamku, tepat di samping medali Kak Vino. Ayah sendiri yang meletakkannya. Ia juga berjanji tidak akan membandingkan kami lagi.</p>
+    `;
+
+    const BANK_SOAL = [
+      { nomor: 1, tipe: "pg", stimulus: TEKS_KEBUN_SUMBER_ASRI, pertanyaan: "Bagan manakah yang sesuai untuk menggambarkan Kebun Buah Sumber Asri?", opsi: { A: svgBaganBindo("KEBUN SUMBER ASRI", "Jeruk", "Memancing", "Pemandu"), B: svgBaganBindo("KEBUN SUMBER ASRI", "Mangga", "Memetik buah", "Penjual bibit"), C: svgBaganBindo("KEBUN SUMBER ASRI", "Kelengkeng", "Mencangkok", "Pemandu"), D: svgBaganBindo("KEBUN SUMBER ASRI", "Jambu kristal", "Berkemah", "Penjual bibit") }, kunci: "C" },
+      { nomor: 2, tipe: "mcma", stimulus: TEKS_KEBUN_SUMBER_ASRI, pertanyaan: "Apa maksud ungkapan \"harta karun di kaki bukit\" dalam teks?", opsi: { A: "Tempat berharga yang belum banyak disangka keberadaannya.", B: "Tempat menyimpan emas milik warga desa.", C: "Tempat indah yang tersembunyi di balik perkampungan." }, kunci: ["A", "C"] },
+      { nomor: 3, tipe: "tabel", stimulus: TEKS_KEBUN_SUMBER_ASRI + `<div class="stimulus-judul" style="margin-top:12px;">Pendapat Teman</div><p class="stimulus-p">Nadia: "Judulnya kurang pas. Teksnya hanya membahas Kebun Sumber Asri."</p><p class="stimulus-p">Raka: "Benar. Judul itu cocok jika teks membahas beberapa kebun buah di berbagai daerah."</p><p class="stimulus-p">Tia: "Menurutku sudah pas. Satu kebun itu sudah mewakili semua kebun buah di Indonesia."</p>`, pertanyaan: "Pendapat siapa yang tepat? Tentukan Benar atau Salah pada setiap pernyataan!", kolomLabel: ["Benar", "Salah"], pernyataan: ["Pendapat Nadia tepat karena isi teks hanya membahas satu kebun.", "Pendapat Raka tepat karena judul tersebut menuntut pembahasan beberapa kebun.", "Pendapat Tia tepat karena satu kebun dapat mewakili seluruh kebun di Indonesia."], kunci: ["K1", "K1", "K2"] },
+      { nomor: 4, tipe: "mcma", stimulus: TEKS_PERPUSTAKAAN, pertanyaan: "Mengapa dapat disimpulkan bahwa perbaikan perpustakaan merupakan hasil kerja bersama?", opsi: { A: "Karang taruna dan ibu-ibu ikut mengerjakan perbaikan.", B: "Keluarga dan pemerintah desa memberikan sumbangan atau tambahan sarana.", C: "Petani mampir untuk membaca buku pertanian." }, kunci: ["A", "B"] },
+      { nomor: 5, tipe: "tabel", stimulus: TEKS_PERPUSTAKAAN, pertanyaan: "Apa perbedaan perpustakaan sebelum dan sesudah diperbaiki?", kolomLabel: ["Sebelum", "Sesudah"], pernyataan: ["Peminjaman dicatat di buku tulis.", "Terdapat pojok dongeng.", "Perpustakaan hanya buka dua hari seminggu."], kunci: ["K1", "K2", "K1"] },
+      { nomor: 6, tipe: "mcma", stimulus: TEKS_KOTAK_BEKAL, pertanyaan: "Amanat apa saja yang dapat diambil dari percakapan tersebut?", opsi: { A: "Kita perlu berani mencoba makanan bergizi.", B: "Membantu orang tua menyiapkan bekal adalah kebiasaan baik.", C: "Jajanan pedas lebih baik daripada bekal dari rumah." }, kunci: ["A", "B"] },
+      { nomor: 7, tipe: "pg", stimulus: TEKS_KOTAK_BEKAL, pertanyaan: "Makna ungkapan <em>angkat tangan</em> pada ucapan Lala adalah ....", opsi: { A: "mengacungkan jari untuk bertanya", B: "menyerah atau menolak sebelum berusaha", C: "memberi salam kepada teman", D: "meminta bantuan kepada orang tua" }, kunci: "B" },
+      { nomor: 8, tipe: "tabel", stimulus: TEKS_KOTAK_BEKAL, pertanyaan: "Dodi sering jajan sembarangan. Setelah membaca percakapan tersebut, ia ingin mengubah kebiasaannya. Apakah tindakan berikut sesuai dengan isi teks?", kolomLabel: ["Sesuai", "Tidak Sesuai"], pernyataan: ["Membawa bekal dari rumah dan menabung sisa uang saku.", "Membantu orang tua menyiapkan bekal pada pagi hari.", "Membuang sayur dari bekal secara diam-diam."], kunci: ["K1", "K1", "K2"] },
+      { nomor: 9, tipe: "pg", stimulus: TEKS_GERHANA, pertanyaan: "Kapan gerhana bulan terjadi menurut penjelasan Kakek?", opsi: { A: "Ketika Bulan berada di antara Matahari dan Bumi.", B: "Ketika Matahari berada di antara Bumi dan Bulan.", C: "Ketika Bumi berada di antara Matahari dan Bulan.", D: "Ketika awan menutupi seluruh permukaan Bulan." }, kunci: "C" },
+      { nomor: 10, tipe: "mcma", stimulus: TEKS_GERHANA, pertanyaan: "Hal apa saja yang membuat tokoh \"Aku\" bersemangat menunggu gerhana?", opsi: { A: "Ia harus memakai kacamata khusus.", B: "Ia akan ditemani Kakek.", C: "Ia ingin menggambar perubahan bentuk Bulan." }, kunci: ["B", "C"] },
+      { nomor: 11, tipe: "pg", stimulus: TEKS_PIPO, pertanyaan: "Warna apa yang muncul ketika goresan Pipo bertemu dengan goresan Mera?", opsi: { A: "Hijau.", B: "Ungu.", C: "Jingga.", D: "Cokelat." }, kunci: "B" },
+      { nomor: 12, tipe: "mcma", stimulus: TEKS_PIPO, pertanyaan: "Apa saja yang digambar Pipo bersama Kuni?", opsi: { A: "Anggur.", B: "Daun.", C: "Katak." }, kunci: ["B", "C"] },
+      { nomor: 13, tipe: "pg", stimulus: TEKS_SEDEKAH_BUMI, pertanyaan: "Apa yang dilakukan Galih pada acara sedekah bumi tahun lalu?", opsi: { A: "Menonton dari teras.", B: "Berjalan dalam arak-arakan.", C: "Membawa tampah jajanan.", D: "Menonton wayang di lapangan." }, kunci: "A" },
+      { nomor: 14, tipe: "mcma", stimulus: TEKS_SEDEKAH_BUMI, pertanyaan: "Peristiwa apa saja yang menunjukkan bahwa Galih dan Ratih belajar menghargai kebersamaan dan keadaan?", opsi: { A: "Ratih membantu Simbah membawa jajanan pasar.", B: "Galih memilih pulang ke kota karena hujan.", C: "Galih menyimak cerita Simbah meskipun wayang ditunda." }, kunci: ["A", "C"] },
+      { nomor: 15, tipe: "pg", stimulus: TEKS_SEDEKAH_BUMI, pertanyaan: "Jika pertandingan sepak bola yang kamu tunggu ditunda karena hujan, sikap manakah yang sesuai dengan pelajaran dari cerita?", opsi: { A: "Marah kepada panitia sepanjang hari.", B: "Tetap bermain di lapangan saat hujan deras.", C: "Menerima keadaan dan mengisi waktu dengan kegiatan lain yang bermanfaat.", D: "Memutuskan tidak mau ikut pertandingan lagi." }, kunci: "C" },
+      { nomor: 16, tipe: "pg", stimulus: TEKS_SEKOLAH_HIJAU, pertanyaan: "Apa yang menjadi fokus utama teks tersebut?", opsi: { A: "Cara membuat kompos dari sampah daun.", B: "Manfaat bersepeda ke sekolah.", C: "Kebiasaan sekolah hijau dalam merawat lingkungan.", D: "Lomba kebersihan antarsekolah." }, kunci: "C" },
+      { nomor: 17, tipe: "pg", stimulus: TEKS_SEKOLAH_HIJAU, pertanyaan: "Apa hasil yang diharapkan dari pengolahan sampah daun?", opsi: { A: "Tanaman mendapat pupuk.", B: "Listrik sekolah bertambah.", C: "Air sekolah menjadi jernih.", D: "Siswa lebih cepat sampai di sekolah." }, kunci: "A" },
+      { nomor: 18, tipe: "mcma", stimulus: TEKS_SEKOLAH_HIJAU, pertanyaan: "Mengapa ilustrasi tersebut belum menggambarkan seluruh ciri sekolah hijau dalam teks?", opsi: { A: "Tidak ada pepohonan di halaman sekolah.", B: "Tidak ada tempat sampah terpilah.", C: "Tidak ada siswa yang berjalan kaki atau bersepeda." }, kunci: ["B", "C"] },
+      { nomor: 19, tipe: "pg", stimulus: TEKS_TEDAK_SITEN, pertanyaan: "Siapa yang menuntun Arum menapaki jadah?", opsi: { A: "Ibu.", B: "Ayah.", C: "Dimas.", D: "Nenek." }, kunci: "D" },
+      { nomor: 20, tipe: "pg", stimulus: TEKS_TEDAK_SITEN, pertanyaan: "Bagaimana perasaan Dimas pada awal cerita?", opsi: { A: "Bangga.", B: "Iri.", C: "Takut.", D: "Terharu." }, kunci: "B" },
+      { nomor: 21, tipe: "mcma", stimulus: TEKS_TEDAK_SITEN, pertanyaan: "Misalkan kamu merasa orang tua lebih memperhatikan adikmu. Apa yang sebaiknya kamu lakukan?", opsi: { A: "Menceritakan perasaanmu kepada orang tua dengan sopan.", B: "Ikut membantu orang tua merawat adik.", C: "Menyembunyikan barang milik adik." }, kunci: ["A", "B"] },
+      { nomor: 22, tipe: "pg", stimulus: TEKS_CELENGAN_DITO, pertanyaan: "Apa maksud Sari mengucapkan \"sedikit demi sedikit, lama-lama menjadi bukit\"?", opsi: { A: "Dito harus menabung di tempat yang tinggi.", B: "Hal kecil yang dilakukan terus-menerus akan membuahkan hasil besar.", C: "Uang hanya berguna jika jumlahnya sudah sangat banyak.", D: "Menabung harus dilakukan bersama teman." }, kunci: "B" },
+      { nomor: 23, tipe: "pg", stimulus: TEKS_CELENGAN_DITO, pertanyaan: "Bagaimana perubahan sikap Dito pada akhir cerita?", opsi: { A: "Dari boros menjadi mau menabung.", B: "Dari rajin menjadi pemalas.", C: "Dari pemalu menjadi pemberani.", D: "Dari hemat menjadi gemar jajan." }, kunci: "A" },
+      { nomor: 24, tipe: "tabel", stimulus: TEKS_CELENGAN_DITO, pertanyaan: "Rudi ingin membeli tas baru dengan uangnya sendiri. Apa yang dapat ia lakukan berdasarkan cerita tersebut?", kolomLabel: ["Benar", "Salah"], pernyataan: ["Menyisihkan sebagian uang saku setiap hari.", "Menunggu sampai tas rusak, baru mulai menabung.", "Membawa bekal minum agar pengeluaran berkurang."], kunci: ["K1", "K2", "K1"] },
+      { nomor: 25, tipe: "mcma", stimulus: TEKS_LADANG_PAK_KARTO, pertanyaan: "Kata atau frasa apa saja yang menunjukkan bahwa Pak Karto adalah petani?", opsi: { A: "Duduk di warung.", B: "Menyemai benih.", C: "Menyiangi rumput liar." }, kunci: ["B", "C"] },
+      { nomor: 26, tipe: "pg", stimulus: TEKS_LADANG_PAK_KARTO, pertanyaan: "Bagaimana sikap Pak Joyo setelah ditegur dan diajari Pak Karto?", opsi: { A: "Tetap menunda pekerjaan.", B: "Menjadi rajin mengurus ladang.", C: "Memilih berdagang di warung.", D: "Semakin sering meminta jagung." }, kunci: "B" },
+      { nomor: 27, tipe: "tabel", stimulus: TEKS_LADANG_PAK_KARTO + `<div class="stimulus-judul" style="margin-top:12px;">Pendapat Teman</div><p class="stimulus-p">Andi: "Aku kagum karena Pak Karto mau mengajari Pak Joyo dengan sabar."</p><p class="stimulus-p">Bela: "Aku lega karena akhirnya Pak Joyo mau berusaha."</p><p class="stimulus-p">Caca: "Aku kecewa karena Pak Karto tidak pernah peduli pada tetangganya."</p>`, pertanyaan: "Sesuaikah pendapat mereka dengan cerita?", kolomLabel: ["Sesuai", "Tidak Sesuai"], pernyataan: ["Pendapat Andi.", "Pendapat Bela.", "Pendapat Caca."], kunci: ["K1", "K1", "K2"] },
+      { nomor: 28, tipe: "pg", stimulus: TEKS_SUARA_DARI_DAPUR, pertanyaan: "Siapakah yang jago berenang?", opsi: { A: "Nara.", B: "Keisha.", C: "Vino.", D: "Ayah." }, kunci: "C" },
+      { nomor: 29, tipe: "pg", stimulus: TEKS_SUARA_DARI_DAPUR, pertanyaan: "Sifat apa yang ditunjukkan Nara pada cerita tersebut?", opsi: { A: "Pantang menyerah, terbukti ia terus berlatih setelah gagal.", B: "Pemarah, terbukti ia membentak Ayah.", C: "Sombong, terbukti ia memamerkan pialanya.", D: "Penakut, terbukti ia tidak mau ikut lomba." }, kunci: "A" },
+      { nomor: 30, tipe: "tabel", stimulus: TEKS_SUARA_DARI_DAPUR, pertanyaan: "Wulan tidak suka dibanding-bandingkan. Setujukah kamu dengan kemungkinan perasaan Wulan saat membaca cerita Nara berikut?", kolomLabel: ["Setuju", "Tidak Setuju"], pernyataan: ["Sedih, karena Nara dibandingkan dengan saudaranya.", "Kesal kepada Nara, karena ia senang memasak.", "Terharu, karena Ayah akhirnya mengakui bakat Nara."], kunci: ["K1", "K2", "K1"] }
+    ];
+
+    let indexAktif = 0;
+    let sisaDetik = DURASI_DETIK;
+    let timerInterval = null;
+    let sudahKirim = false;
+
+    const jawabanSiswa = Array(BANK_SOAL.length).fill(null);
+    const statusRagu = Array(BANK_SOAL.length).fill(false);
+
+    const loginCard = document.getElementById("loginCard");
+    const examCard = document.getElementById("examCard");
+    const resultCard = document.getElementById("resultCard");
+    const soalBodyBox = document.getElementById("soalBodyBox");
+    const panelKiri = document.getElementById("panelKiri");
+    const panelKanan = document.getElementById("panelKanan");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const chkRagu = document.getElementById("chkRagu");
+
+    function formatTimerHMS(totalDetik) {
+      const jam = String(Math.floor(totalDetik / 3600)).padStart(2, "0");
+      const menit = String(Math.floor((totalDetik % 3600) / 60)).padStart(2, "0");
+      const detik = String(totalDetik % 60).padStart(2, "0");
+      return `${jam}:${menit}:${detik}`;
+    }
+
+    function mulaiTimer() {
+      document.getElementById("timerText").textContent = formatTimerHMS(sisaDetik);
+      timerInterval = setInterval(() => {
+        sisaDetik--;
+        document.getElementById("timerText").textContent = formatTimerHMS(sisaDetik);
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanUjian(true);
+        }
+      }, 1000);
+    }
+
+    function isSoalTerjawab(idx) {
+      const soal = BANK_SOAL[idx];
+      const jwb = jawabanSiswa[idx];
+      if (soal.tipe === "tabel") {
+        return Array.isArray(jwb) && jwb.length === soal.pernyataan.length && jwb.every(v => v === "K1" || v === "K2");
+      }
+      if (soal.tipe === "mcma") {
+        return Array.isArray(jwb) && jwb.length > 0;
+      }
+      return typeof jwb === "string" && jwb !== "";
+    }
+
+    function renderSoalAktif() {
+      const soal = BANK_SOAL[indexAktif];
+      document.getElementById("labelNomorSoal").textContent = `Soal nomor ${soal.nomor}`;
+
+      if (soal.stimulus && soal.stimulus.trim() !== "") {
+        soalBodyBox.classList.remove("single-col");
+        panelKiri.classList.remove("hidden");
+        panelKiri.innerHTML = soal.stimulus;
+        panelKiri.scrollTop = 0;
+      } else {
+        soalBodyBox.classList.add("single-col");
+        panelKiri.classList.add("hidden");
+        panelKiri.innerHTML = "";
+      }
+
+      if (soal.tipe === "tabel") {
+        const jwbSekarang = Array.isArray(jawabanSiswa[indexAktif]) ? jawabanSiswa[indexAktif] : [];
+        const label1 = (soal.kolomLabel && soal.kolomLabel[0]) || "Benar";
+        const label2 = (soal.kolomLabel && soal.kolomLabel[1]) || "Salah";
+
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 12px;">${soal.pertanyaan}</div>
+          <table class="tka-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Pernyataan</th>
+                <th>${label1}</th>
+                <th>${label2}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${soal.pernyataan.map((teks, rIdx) => `
+                <tr>
+                  <td>${teks}</td>
+                  <td class="radio-cell">
+                    <input type="radio" name="tbl_${soal.nomor}_${rIdx}" value="K1"
+                      ${jwbSekarang[rIdx] === "K1" ? "checked" : ""}
+                      onchange="simpanJawabanTabel(${rIdx}, 'K1')" />
+                  </td>
+                  <td class="radio-cell">
+                    <input type="radio" name="tbl_${soal.nomor}_${rIdx}" value="K2"
+                      ${jwbSekarang[rIdx] === "K2" ? "checked" : ""}
+                      onchange="simpanJawabanTabel(${rIdx}, 'K2')" />
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } else if (soal.tipe === "mcma") {
+        const jwbSekarang = Array.isArray(jawabanSiswa[indexAktif]) ? jawabanSiswa[indexAktif] : [];
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 6px;">${soal.pertanyaan}</div>
+          <div class="hint-mcma">Beri tanda centang pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.</div>
+          <div class="opsi-list">
+            ${Object.keys(soal.opsi).map(huruf => `
+              <label class="opsi-item">
+                <input type="checkbox" name="mcma_${soal.nomor}" value="${huruf}"
+                  ${jwbSekarang.includes(huruf) ? "checked" : ""}
+                  onchange="simpanJawabanMCMA('${huruf}', this.checked)" />
+                <div style="width:100%;"><strong>${huruf}.</strong> ${soal.opsi[huruf]}</div>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const jwbSekarang = jawabanSiswa[indexAktif] || "";
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 14px;">${soal.pertanyaan}</div>
+          <div class="opsi-list">
+            ${Object.keys(soal.opsi).map(huruf => `
+              <label class="opsi-item">
+                <input type="radio" name="pg_${soal.nomor}" value="${huruf}"
+                  ${jwbSekarang === huruf ? "checked" : ""}
+                  onchange="simpanJawabanPG('${huruf}')" />
+                <div style="width:100%;"><strong>${huruf}.</strong> ${soal.opsi[huruf]}</div>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      panelKanan.scrollTop = 0;
+      btnPrev.disabled = indexAktif === 0;
+      chkRagu.checked = statusRagu[indexAktif];
+
+      if (indexAktif === BANK_SOAL.length - 1) {
+        btnNext.textContent = "Selesai & Kirim ✓";
+        btnNext.classList.remove("btn-next");
+        btnNext.classList.add("btn-finish");
+      } else {
+        btnNext.innerHTML = "Soal berikutnya &#9654;";
+        btnNext.classList.remove("btn-finish");
+        btnNext.classList.add("btn-next");
+      }
+    }
+
+    window.simpanJawabanPG = function(huruf) { jawabanSiswa[indexAktif] = huruf; };
+    window.simpanJawabanMCMA = function(huruf, tercentang) {
+      let arr = Array.isArray(jawabanSiswa[indexAktif]) ? [...jawabanSiswa[indexAktif]] : [];
+      if (tercentang) { if (!arr.includes(huruf)) arr.push(huruf); }
+      else { arr = arr.filter(item => item !== huruf); }
+      jawabanSiswa[indexAktif] = arr;
+    };
+    window.simpanJawabanTabel = function(barisIdx, nilai) {
+      const soal = BANK_SOAL[indexAktif];
+      if (!Array.isArray(jawabanSiswa[indexAktif])) jawabanSiswa[indexAktif] = Array(soal.pernyataan.length).fill("");
+      jawabanSiswa[indexAktif][barisIdx] = nilai;
+    };
+
+    function renderGridDaftarSoal() {
+      const grid = document.getElementById("gridNomorSoal");
+      grid.innerHTML = BANK_SOAL.map((s, idx) => {
+        const kelas = ["num-tile"];
+        if (idx === indexAktif) kelas.push("current");
+        if (statusRagu[idx]) kelas.push("ragu");
+        else if (isSoalTerjawab(idx)) kelas.push("answered");
+        return `<button type="button" class="${kelas.join(" ")}" onclick="lompatKeSoal(${idx})">${s.nomor}</button>`;
+      }).join("");
+    }
+
+    window.lompatKeSoal = function(idx) {
+      indexAktif = idx;
+      renderSoalAktif();
+      document.getElementById("modalDaftar").classList.add("hidden");
+    };
+
+    async function selesaikanUjian(otomatis = false) {
+      if (sudahKirim) return;
+      if (!otomatis) {
+        const belumDijawab = BANK_SOAL.filter((_, idx) => !isSoalTerjawab(idx)).length;
+        const pesanKonfirmasi = belumDijawab > 0
+          ? `Masih ada ${belumDijawab} soal yang belum lengkap dijawab. Yakin ingin mengakhiri Try Out dan mengirim jawaban?`
+          : "Yakin ingin menyelesaikan Try Out dan mengirim jawaban?";
+        if (!confirm(pesanKonfirmasi)) return;
+      }
+
+      sudahKirim = true;
+      clearInterval(timerInterval);
+      btnNext.disabled = true;
+
+      let totalSkorButir = 0;
+      const detailSoal = BANK_SOAL.map((soal, idx) => {
+        const jwb = jawabanSiswa[idx];
+        let poinSoal = 0;
+        if (soal.tipe === "tabel") {
+          if (Array.isArray(jwb) && soal.kunci.length > 0) {
+            let barisBenar = 0;
+            soal.kunci.forEach((k, i) => { if (jwb[i] === k) barisBenar++; });
+            poinSoal = Number((barisBenar / soal.kunci.length).toFixed(2));
+          }
+        } else if (soal.tipe === "mcma") {
+          const dipilih = Array.isArray(jwb) ? jwb : [];
+          const benarDipilih = dipilih.filter(v => soal.kunci.includes(v)).length;
+          const salahDipilih = dipilih.filter(v => !soal.kunci.includes(v)).length;
+          const skorMentah = (benarDipilih - salahDipilih) / soal.kunci.length;
+          poinSoal = skorMentah > 0 ? Number(skorMentah.toFixed(2)) : 0;
+        } else {
+          poinSoal = jwb === soal.kunci ? 1 : 0;
+        }
+        totalSkorButir += poinSoal;
+        return poinSoal;
+      });
+
+      const jmlBenar = Number(totalSkorButir.toFixed(2));
+      const totalSoal = BANK_SOAL.length;
+      const nilaiAkhir = Number(((jmlBenar / totalSoal) * 100).toFixed(2));
+      const detikTerpakai = DURASI_DETIK - sisaDetik;
+      const durasiTeks = `${Math.floor(detikTerpakai / 60)} menit ${detikTerpakai % 60} detik`;
+
+      const mapel = document.getElementById("mataPelajaran").value;
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const noAbsen = document.getElementById("noAbsen").value.trim();
+
+      examCard.classList.add("hidden");
+      resultCard.classList.remove("hidden");
+      document.getElementById("resultIdentitas").textContent = `${nama} • Kelas ${kelas} • Absen ${noAbsen} (${mapel})`;
+      document.getElementById("skorAkhirText").textContent = nilaiAkhir;
+      document.getElementById("ringkasanSkorText").textContent = `Total Skor Benar: ${jmlBenar} dari ${totalSoal} soal`;
+
+      const payload = {
+        mataPelajaran: mapel, namaSiswa: nama, kelas, noAbsen,
+        durasi: durasiTeks, nilaiAkhir, jmlBenar, detailSoal
+      };
+
+      const syncStatus = document.getElementById("syncStatus");
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        syncStatus.textContent = "Data nilai dan analisis per butir soal berhasil tersimpan ke Spreadsheet.";
+      } catch (err) {
+        syncStatus.textContent = "Gagal terhubung ke Spreadsheet. Periksa koneksi internet atau URL Apps Script.";
+      }
+    }
+
+    document.getElementById("btnMulai").addEventListener("click", () => {
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const absen = document.getElementById("noAbsen").value.trim();
+      const mapelSelect = document.getElementById("mataPelajaran");
+      const mapelText = mapelSelect.options[mapelSelect.selectedIndex].text;
+      if (!nama || !kelas || !absen) {
+        alert("Mohon lengkapi Nama Siswa, Kelas, dan No. Absen terlebih dahulu.");
+        return;
+      }
+      document.getElementById("headerPeserta").innerHTML = `<span>${nama} (Kelas ${kelas} - No. ${absen})</span>`;
+      document.getElementById("labelMapelAktif").textContent = mapelText;
+      loginCard.classList.add("hidden");
+      examCard.classList.remove("hidden");
+      renderSoalAktif();
+      mulaiTimer();
+    });
+
+    btnPrev.addEventListener("click", () => { if (indexAktif > 0) { indexAktif--; renderSoalAktif(); } });
+    btnNext.addEventListener("click", () => {
+      if (indexAktif < BANK_SOAL.length - 1) { indexAktif++; renderSoalAktif(); }
+      else { selesaikanUjian(false); }
+    });
+    chkRagu.addEventListener("change", (e) => { statusRagu[indexAktif] = e.target.checked; });
+
+    document.querySelectorAll(".font-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        soalBodyBox.style.fontSize = btn.dataset.size;
+      });
+    });
+
+    document.getElementById("btnDaftarSoal").addEventListener("click", () => {
+      renderGridDaftarSoal();
+      document.getElementById("modalDaftar").classList.remove("hidden");
+    });
+    document.getElementById("closeDaftar").addEventListener("click", () => document.getElementById("modalDaftar").classList.add("hidden"));
+    document.getElementById("btnInfoSoal").addEventListener("click", () => document.getElementById("modalInfo").classList.remove("hidden"));
+    document.getElementById("closeInfo").addEventListener("click", () => document.getElementById("modalInfo").classList.add("hidden"));
+  </script>
+</body>
+</html>
